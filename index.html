@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>Med Students | منصة طلاب الطب</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="الصفحة الرئيسية">
+        <span class="brand-mark">+</span>
+        <span>Med Students</span>
+      </a>
+
+      <nav class="nav-list" aria-label="القائمة الرئيسية">
+        <button class="nav-item active" data-view="dashboard">
+          <span>⌂</span><span>الرئيسية</span>
+        </button>
+        <button class="nav-item" data-view="subjects">
+          <span>▦</span><span>المواد الدراسية</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span>◫</span><span>البطاقات التعليمية</span>
+        </button>
+        <button class="nav-item" data-view="tools">
+          <span>⌕</span><span>الأدوات الطبية</span>
+        </button>
+      </nav>
+
+      <div class="progress-card">
+        <span>تقدم الأسبوع</span>
+        <strong id="weekProgress">68%</strong>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="فتح القائمة">☰</button>
+        <div class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="ابحث عن مادة أو موضوع..." />
+        </div>
+        <div class="profile">
+          <button class="icon-button" aria-label="الإشعارات">◷</button>
+          <div class="avatar">ط</div>
+          <div>
+            <strong>طالب طب</strong>
+            <small>السنة الثالثة</small>
+          </div>
+        </div>
+      </header>
+
+      <section id="dashboardView" class="view active-view">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">مرحبًا بعودتك</p>
+            <h1>خطتك اليوم تحفز تقدمك 👋</h1>
+          </div>
+          <button class="primary-button" id="startStudyButton">ابدأ جلسة دراسة</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card">
+            <div class="stat-icon teal">✓</div>
+            <div><span>الساعات هذا الأسبوع</span><strong>18.5</strong></div>
+            <small class="positive">↑ 12%</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon blue">◫</div>
+            <div><span>بطاقة مكتملة</span><strong id="completedCards">342</strong></div>
+            <small class="positive">↑ 8%</small>
+          </article>
+          <article class="stat-card">
+            <div class="stat-icon orange">◎</div>
+            <div><span>اختبارات ناجحة</span><strong>14</strong></div>
+            <small>من 16 اختبارًا</small>
+          </article>
+        </div>
+
+        <div class="dashboard-grid">
+          <section class="panel study-plan">
+            <div class="panel-heading">
+              <h2>خطة اليوم</h2>
+              <button class="text-button">عرض الكل</button>
+            </div>
+            <div class="task-list" id="taskList">
+              <label class="task">
+                <input type="checkbox" />
+                <span class="custom-check"></span>
+                <div><strong>تشريح الجهاز العصبي</strong><small>تشريح • 45 دقيقة</small></div>
+                <span class="task-status">مستحق</span>
+              </label>
+              <label class="task">
+                <input type="checkbox" />
+                <span class="custom-check"></span>
+                <div><strong>مراجعة فسيولوجيا القلب</strong><small>فسيولوجيا • 30 دقيقة</small></div>
+                <span class="task-status">اليوم</span>
+              </label>
+              <label class="task">
+                <input type="checkbox" />
+                <span class="custom-check"></span>
+                <div><strong>إكمال 25 بطاقة صيدلة</strong><small>صيدلة • 20 دقيقة</small></div>
+                <span class="task-status">اليوم</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-heading"><h2>تقدم المواد</h2></div>
+            <div class="subject-progress">
+              <div><span>تشريح</span><strong>82%</strong><div class="bar"><i style="width:82%"></i></div></div>
+              <div><span>فسيولوجيا</span><strong>74%</strong><div class="bar"><i style="width:74%"></i></div></div>
+              <div><span>علم الأمراض</span><strong>61%</strong><div class="bar"><i style="width:61%"></i></div></div>
+              <div><span>صيدلة</span><strong>48%</strong><div class="bar"><i style="width:48%"></i></div></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="subjectsView" class="view">
+        <div class="page-heading"><div><p class="eyebrow">مكتبة الدراسة</p><h1>المواد الدراسية</h1></div></div>
+        <div class="subject-grid" id="subjectGrid"></div>
+      </section>
+
+      <section id="flashcardsView" class="view">
+        <div class="page-heading"><div><p class="eyebrow">استرجاع نشط</p><h1>البطاقات التعليمية</h1></div></div>
+        <div class="flashcard-layout">
+          <article class="flashcard" id="flashcard">
+            <span class="card-category" id="cardCategory">فسيولوجيا</span>
+            <h2 id="cardQuestion">ما الاسم العلمي للتجويد الطبيعي لضبط سكر الدم؟</h2>
+            <p id="cardAnswer" hidden>الاستتباب (Homeostasis).</p>
+            <button class="primary-button" id="revealButton">إظهار الإجابة</button>
+          </article>
+          <div class="flashcard-actions">
+            <button id="hardButton">احتاج مراجعة</button>
+            <button id="goodButton">أتقنت الإجابة</button>
+            <button id="nextButton">البطاقة التالية ←</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="toolsView" class="view">
+        <div class="page-heading"><div><p class="eyebrow">مساعدات سريعة</p><h1>الأدوات الطبية</h1></div></div>
+        <div class="tools-grid">
+          <article class="panel bmi-tool">
+            <h2>حاسبة كتلة الجسم</h2>
+            <label>الوزن (كجم)<input id="weight" type="number" min="1" placeholder="70" /></label>
+            <label>الطول (سم)<input id="height" type="number" min="1" placeholder="175" /></label>
+            <button class="primary-button" id="calculateBmi">احسب المؤشر</button>
+            <div class="result" id="bmiResult">أدخل البيانات للنتيجة</div>
+          </article>
+          <article class="panel">
+            <h2>حساب الجرعة المثالية</h2>
+            <label>الجرعة للوحدة (ملجم/كجم)<input id="dosePerKg" type="number" min="0" step="0.1" placeholder="10" /></label>
+            <label>الوزن (كجم)<input id="doseWeight" type="number" min="1" placeholder="30" /></label>
+            <button class="primary-button" id="calculateDose">احسب الجرعة</button>
+            <div class="result" id="doseResult">أدخل البيانات للنتيجة</div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div class="timer-modal" id="timerModal" hidden>
+      <div class="timer-box">
+        <button class="close-button" id="closeTimer" aria-label="إغلاق">×</button>
+        <p>جلسة دراسة مركزة</p>
+        <strong id="timerText">25:00</strong>
+        <div class="timer-actions">
+          <button class="primary-button" id="toggleTimer">بدء</button>
+          <button id="resetTimer">إعادة ضبط</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
